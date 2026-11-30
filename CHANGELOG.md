@@ -3,6 +3,14 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão segue
 `package.json#version` (e `manifest.ts`, que precisa ter o mesmo número).
 
+## [0.2.5] - 2026-11-30
+
+### Changed
+
+- Footer deixa de parecer parte da página: superfície própria (tokens `--region-footer-*` no `theme.css`, sempre escura e tingida pela marca; no modo escuro um degrau abaixo do fundo) e linha de topo em gradiente da marca.
+- Footer: cartões de tarefas e chips viram colunas de links (sem cartão, ícone de item ou descrição), com `<nav aria-label>` por grupo. Grupos sem descrição (Rede FEM) viram uma linha de links.
+- Footer: cadeado só em página com login, em tamanho menor, com legenda "Requer login" na barra inferior (só aparece se houver página restrita); ícone de saída só em link externo. Alvo de toque de 44px no mobile e 32px a partir de `sm`.
+
 ## [0.2.4] - 2026-11-18
 
 ### Changed

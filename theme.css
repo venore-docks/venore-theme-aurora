@@ -204,6 +204,22 @@
   --header-border-subtle: var(--border);
   --header-border-strong: var(--ring);
 
+  /* Footer (região do kit, remapeada pelo core a partir de --region-footer-*). Superfície própria,
+     sempre escura e tingida pela marca (como a rail): no modo claro destaca a página, no escuro
+     (bloco .dark) fica um degrau abaixo do fundo. Mesma receita de mistura acromática da rail
+     (matiz `none`). Texto secundário 0.76: ~9:1 sobre o fundo; título de coluna = primary clareado. */
+  --region-footer-background: color-mix(in oklch, var(--primary) 12%, oklch(0.14 0 none));
+  --region-footer-foreground: oklch(0.94 0.004 275);
+  --region-footer-muted: color-mix(in oklch, var(--primary) 16%, oklch(0.26 0 none));
+  --region-footer-muted-foreground: oklch(0.76 0.01 275);
+  --region-footer-card: color-mix(in oklch, var(--primary) 12%, oklch(0.2 0 none));
+  --region-footer-card-foreground: oklch(0.95 0.003 275);
+  --region-footer-primary: color-mix(in oklch, var(--primary) 55%, oklch(0.97 0 none));
+  --region-footer-primary-foreground: oklch(0.16 0.02 275);
+  --region-footer-accent: color-mix(in oklch, var(--primary) 30%, oklch(0.32 0 none));
+  --region-footer-accent-foreground: oklch(0.95 0.003 275);
+  --region-footer-border: oklch(0.94 0.004 275 / 0.12);
+  --region-footer-ring: color-mix(in oklch, var(--primary) 55%, oklch(0.97 0 none));
 }
 
 [data-theme="aurora"].dark {
@@ -280,6 +296,38 @@
   --header-avatar-fg: var(--foreground);
   --header-border-subtle: var(--border);
   --header-border-strong: var(--ring);
+
+  /* Footer no escuro: um degrau abaixo do fundo da página (0.13–0.15), nunca preto puro. */
+  --region-footer-background: oklch(0.11 0.006 275);
+  --region-footer-foreground: var(--foreground);
+  --region-footer-muted: var(--muted);
+  --region-footer-muted-foreground: oklch(0.74 0.012 275);
+  --region-footer-card: var(--card);
+  --region-footer-card-foreground: var(--card-foreground);
+  --region-footer-primary: var(--primary);
+  --region-footer-primary-foreground: var(--primary-foreground);
+  --region-footer-accent: var(--accent);
+  --region-footer-accent-foreground: var(--accent-foreground);
+  --region-footer-border: oklch(0.94 0.004 275 / 0.1);
+  --region-footer-ring: var(--ring);
+}
+
+/* Footer: linha de topo em gradiente da marca marca o fim do conteúdo (a borda de 1px do próprio
+   footer fica por baixo). Só no footer do Aurora (data-aurora-footer), não no fallback do kit. */
+[data-theme="aurora"] [data-aurora-footer]::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--primary) 55%, transparent) 30%,
+    color-mix(in oklch, var(--primary) 55%, transparent) 70%,
+    transparent
+  );
 }
 
 /* Rail (região do kit). Estrutura e cor vêm do kit + tokens acima; aqui só o que é forma:
