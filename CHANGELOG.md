@@ -3,6 +3,12 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão segue
 `package.json#version` (e `manifest.ts`, que precisa ter o mesmo número).
 
+## [0.2.6] - 2026-11-30
+
+### Fixed
+
+- Footer da 0.2.5 saía sem layout no site: o `@source` que o core gera por tema parte do diretório do export `./manifest` (aqui `legacy/`, compat 7.x), então o Tailwind nunca escaneava `components/` e as classes novas do footer (grid de 4 colunas, `sm:min-h-8`, `sm:gap-x-6`, `mt-9`…) não eram geradas. `theme.css` agora declara `@source "./components"`. Verificado compilando com o pipeline Tailwind do core: sem a linha, 0 de 6 classes novas saem no CSS; com ela, 6 de 6.
+
 ## [0.2.5] - 2026-11-30
 
 ### Changed

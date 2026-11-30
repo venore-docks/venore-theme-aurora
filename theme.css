@@ -13,6 +13,12 @@
    tokens aqui no <html>, onde var(--primary) já é o da paleta ativa; não há mais escopo próprio
    ([data-aurora-rail] sobrevive só no bloco de compatibilidade 7.x, no fim do arquivo). */
 
+/* Tailwind v4 nunca escaneia node_modules, e o @source que o core gera por tema parte do diretório
+   do export "./manifest" — aqui, legacy/ (compat 7.x). Sem esta linha, classe usada só em
+   components/ (o footer) não entra no CSS final e o layout "quebra" (colunas, gap e alturas mudos).
+   Relativo a este arquivo; vale porque o core importa o theme.css via @import. */
+@source "./components";
+
 [data-theme="aurora"] {
   /* raio — contido, sem curvas macias; developer tools usam cantos discretos. */
   --radius: 0.5rem;
