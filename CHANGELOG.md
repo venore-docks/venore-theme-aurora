@@ -3,6 +3,18 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão segue
 `package.json#version` (e `manifest.ts`, que precisa ter o mesmo número).
 
+## [0.2.7] - 2026-12-02
+
+### Fixed
+
+- Destaque de item de select e de menu (`focus:bg-accent focus:text-accent-foreground` do core) ilegível: na paleta gerada por cor de marca o `--accent` é o complementar (salmão no portal da FEM) e, no escuro, o texto vinha quase preto (`#131111` sobre `#b87468`) enquanto o resto da lista é claro; no claro o salmão lia como alerta. `--accent` agora é um tom da marca sobre o cartão, com `--accent-foreground` = `--foreground`, nos dois modos (texto 14:1 no claro, 12:1 no escuro). Verificado ao vivo no portal: hover do select do Radix legível nos dois modos.
+
+### Changed
+
+- Modo claro com hierarquia: degraus visíveis entre fundo, cartão e `muted`/`secondary` (cartão sobre o fundo 1,04:1 → 1,10:1; `muted` sobre o cartão 1,12:1 → 1,21:1, o hover `bg-muted` volta a aparecer). `--input` passa a ser mais escuro que `--border` (borda de campo sobre o cartão 1,42:1 → 3,5:1, WCAG 1.4.11); `--muted-foreground` derivado do `--foreground` (6:1 sobre o `muted`).
+- Os valores são derivados de `--card`, `--primary` e `--foreground` da paleta ativa (`color-mix(in oklch, …)`), então valem para qualquer paleta. As regras usam `html[data-theme="aurora"][data-theme]:root` (0,3,1): a paleta do core é emitida em `html[data-theme]` (0,1,1) e, no escuro, `.dark` (0,2,1), e ganhava do bloco base.
+- Rail (modo claro) declara o próprio `--region-rail-accent`: tom claro da marca com texto escuro, que passa o critério accent/fundo ≥ 3:1 sobre a rail escura. No escuro segue o padrão do core (accent da página). `theme:check --no-browser` passa; o CSS fecha em 6105/6144 bytes gzip.
+
 ## [0.2.6] - 2026-11-30
 
 ### Fixed

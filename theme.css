@@ -140,6 +140,8 @@
   --region-rail-primary-foreground: oklch(0.16 0.02 275);
   --region-rail-border: color-mix(in oklch, var(--border) 18%, transparent);
   --region-rail-ring: color-mix(in oklch, var(--primary) 55%, oklch(0.97 0 none));
+  --region-rail-accent: color-mix(in oklch, var(--primary) 50%, oklch(0.97 0 none));
+  --region-rail-accent-foreground: oklch(0.16 0.02 275);
 
   /* Estilo de seção "midnight" (page builder, manifest.pageBuilder.sectionStyles; primitivos
      --aurora-*, já que --section-<estilo>-* só é tier-3 conhecido pros estilos canônicos): a superfície da
@@ -422,6 +424,21 @@
   box-shadow:
     0 0 0 1px color-mix(in oklch, var(--primary) 14%, transparent),
     0 18px 40px -24px color-mix(in oklch, var(--primary) 55%, transparent);
+}
+
+/* 0.2.7: a paleta do core vence o bloco base (0,1,1; .dark 0,2,1); aqui 0,3,1, derivado da paleta ativa. */
+html[data-theme="aurora"][data-theme]:root {
+  --accent: color-mix(in oklch, var(--card) 80%, var(--primary));
+  --accent-foreground: var(--foreground);
+}
+
+html[data-theme="aurora"][data-theme]:root:not(.dark) {
+  --background: color-mix(in oklch, var(--card) 93%, var(--primary));
+  --muted: color-mix(in oklch, var(--card) 86%, var(--primary));
+  --secondary: var(--muted);
+  --border: color-mix(in oklch, var(--card) 82%, var(--foreground));
+  --input: color-mix(in oklch, var(--card) 55%, var(--foreground));
+  --muted-foreground: color-mix(in oklch, var(--foreground) 66%, var(--card));
 }
 
 /* Compatibilidade 7.x (só a 0.2.x; sai na 0.3.0): o Shell da 0.1.13 (legacy/, servido a cores 7.x
