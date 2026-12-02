@@ -433,10 +433,10 @@ html[data-theme="aurora"][data-theme]:root {
 }
 
 html[data-theme="aurora"][data-theme]:root:not(.dark) {
-  --background: color-mix(in oklch, var(--card) 93%, var(--primary));
-  --muted: color-mix(in oklch, var(--card) 86%, var(--primary));
+  --background: color-mix(in oklch, var(--card) 91%, var(--foreground));
+  --muted: color-mix(in oklch, var(--card) 93%, var(--foreground));
   --secondary: var(--muted);
-  --border: color-mix(in oklch, var(--card) 82%, var(--foreground));
+  --border: color-mix(in oklch, var(--card) 76%, var(--foreground));
   --input: color-mix(in oklch, var(--card) 55%, var(--foreground));
   --muted-foreground: color-mix(in oklch, var(--foreground) 66%, var(--card));
 }

@@ -3,6 +3,12 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). A versão segue
 `package.json#version` (e `manifest.ts`, que precisa ter o mesmo número).
 
+## [0.2.8] - 2026-12-02
+
+### Changed
+
+- Modo claro: o fundo da página e o `muted`/`secondary` deixam de ser tingidos pela marca e passam a ser cinza neutro derivado do `--foreground` (`color-mix` com `--card`): o azul no fundo pesava e o cartão ainda grudava na página. Cartão sobre o fundo 1,10:1 → 1,25:1; borda dos cartões mais escura (1,57:1 → 1,84:1 sobre o cartão). A cor da marca fica em botões, selos, menu lateral e no hover das linhas (`--accent`).
+
 ## [0.2.7] - 2026-12-02
 
 ### Fixed
